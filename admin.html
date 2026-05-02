@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">🛡️ Admin Panel</div>
+            <ul class="nav-menu">
+                <li><a href="admin.html" class="active">Dashboard</a></li>
+                <li><a href="#" id="logoutBtn">Đăng xuất</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="ticker-wrapper">
+        <div class="ticker-content" id="tickerContent">
+            <span>🔧 Quản lý người dùng dễ dàng.</span>
+            <span>📊 Xem danh sách thành viên.</span>
+        </div>
+    </div>
+
+    <main class="dashboard">
+        <h1>Xin chào, <span id="adminName"></span>!</h1>
+        <section class="user-management">
+            <h2>Danh sách người dùng</h2>
+            <table id="userTable">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="firebase-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Kiểm tra đăng nhập và vai trò admin
+        auth.onAuthStateChanged(async (user) => {
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+            const userDoc = await db.collection('users').doc(user.uid).get();
+            if (!userDoc.exists || userDoc.data().role !== 'admin') {
+                window.location.href = 'user.html';
+                return;
+            }
+            document.getElementById('adminName').textContent = user.email;
+            loadUsers();
+        });
+
+        async function loadUsers() {
+            const snapshot = await db.collection('users').get();
+            const tbody = document.querySelector('#userTable tbody');
+            tbody.innerHTML = '';
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${data.email}</td>
+                    <td>${data.role}</td>
+                    <td>
+                        <button onclick="deleteUser('${doc.id}')" ${data.role === 'admin' ? 'disabled' : ''}>
+                            Xóa
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        async function deleteUser(uid) {
+            if (!confirm('Xóa người dùng này?')) return;
+            // Xóa trong Firestore
+            await db.collection('users').doc(uid).delete();
+            // Xóa tài khoản Authentication (chỉ admin mới có thể gọi hàm này qua Cloud Function thực tế, nhưng ở đây ta tạm ẩn)
+            alert('Đã xóa khỏi Firestore. Để xóa hoàn toàn tài khoản Authentication, cần sử dụng Admin SDK hoặc Cloud Function.');
+            loadUsers();
+        }
+    </script>
+</body>
+</html>
