@@ -2,12 +2,82 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>🔥 Web tự động từ Colab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Web - Tự động từ Colab</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <h1>Xin chào!</h1>
-    <p>Mọi thứ đều tự động.</p>
+    <header>
+        <nav class="navbar">
+            <div class="logo">🌟 ColabSite</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="active">Trang chủ</a></li>
+                <li><a href="#features">Tính năng</a></li>
+                <li><a href="#about">Về chúng tôi</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="ticker-wrapper" id="tickerWrapper">
+        <div class="ticker-content" id="tickerContent">
+            <span>🌸 Cười lên nào, cuộc sống vẫn đẹp!</span>
+            <span>✨ Hôm nay bạn thế nào?</span>
+            <span>🚀 Đừng quên mỉm cười nhé!</span>
+            <span>💡 Cuộc sống là những chuyến đi.</span>
+            <span>❤️ Hãy yêu thương bản thân mình.</span>
+            <span>☀️ Nắng lên rồi, thức dậy thôi!</span>
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <h1>Chào mừng đến với không gian số</h1>
+        <p>Trang web được tạo tự động từ Google Colab và GitHub Pages.</p>
+        <a href="#features" class="btn">Khám phá ngay</a>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Tính năng nổi bật</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">📱</div>
+                <h3>Tương thích mọi thiết bị</h3>
+                <p>Hoạt động mượt mà trên điện thoại, máy tính bảng và desktop.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h3>Tự động hóa 100%</h3>
+                <p>Toàn bộ quy trình từ code đến deploy được điều khiển bằng Colab.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎨</div>
+                <h3>Giao diện hiện đại</h3>
+                <p>Thiết kế tối giản, tinh tế, chú trọng trải nghiệm người dùng.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Về chúng tôi</h2>
+        <p>Một dự án nhỏ chứng minh sức mạnh của Python + GitHub + sáng tạo.</p>
+    </section>
+
+    <footer id="contact">
+        <p>© 2026 ColabSite. Tạo tự động với 💻 và ☕.</p>
+        <div class="socials">
+            <a href="#">GitHub</a>
+            <a href="#">Twitter</a>
+            <a href="#">Email</a>
+        </div>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
