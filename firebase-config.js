@@ -2,7 +2,7 @@
 //  THAY THẾ BẰNG CẤU HÌNH FIREBASE CỦA BẠN
 // ==========================================
 const firebaseConfig = {
-  apiKey: "AIzaSyDummyKey1234567890",
+  apiKey: "AIzaSyC9MYXfNJipNwtRycoaOlG7RG8hvqYQctw",
   authDomain: "your-project.firebaseapp.com",
   projectId: "your-project-id",
   storageBucket: "your-project.appspot.com",

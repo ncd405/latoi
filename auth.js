@@ -7,7 +7,6 @@ const toggleLink = document.getElementById('switchForm');
 const messageDiv = document.getElementById('message');
 const roleSelect = document.getElementById('roleSelect');
 const adminCodeInput = document.getElementById('adminCode');
-const usernameInput = document.getElementById('username');
 
 let isLogin = true;
 
@@ -20,13 +19,11 @@ toggleLink.addEventListener('click', (e) => {
         toggleLink.innerHTML = 'Chưa có tài khoản? <a href="#" id="switchForm">Đăng ký</a>';
         roleSelect.style.display = 'none';
         adminCodeInput.style.display = 'none';
-        usernameInput.style.display = 'none';
     } else {
         formTitle.textContent = 'Đăng ký';
         submitBtn.textContent = 'Đăng ký';
         toggleLink.innerHTML = 'Đã có tài khoản? <a href="#" id="switchForm">Đăng nhập</a>';
         roleSelect.style.display = 'block';
-        usernameInput.style.display = 'block';
         adminCodeInput.style.display = roleSelect.value === 'admin' ? 'block' : 'none';
     }
     document.getElementById('switchForm').addEventListener('click', arguments.callee);
@@ -55,8 +52,7 @@ authForm.addEventListener('submit', async (e) => {
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
             });
         }
-        // Sau khi đăng nhập thành công, đợi auth state change chuyển hướng trong admin/user page
-        window.location.href = 'user.html'; // mặc định user, admin sẽ redirect từ đó
+        window.location.href = 'user.html';  // sẽ tự chuyển hướng nếu admin
     } catch (error) {
         messageDiv.textContent = error.message;
     }
