@@ -6,13 +6,12 @@
     <title>Đăng nhập - Hệ thống</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
-    <div class="ticker-wrapper">
+    <div class="ticker-wrapper" id="tickerWrapper">
         <div class="ticker-content" id="tickerContent">
             <span>🌸 Chào mừng đến với hệ thống!</span>
             <span>✨ Đăng nhập để trải nghiệm.</span>
@@ -24,14 +23,13 @@
         <div class="auth-card">
             <h2 id="formTitle">Đăng nhập</h2>
             <form id="authForm">
-                <input type="text" id="username" placeholder="Tên đăng nhập (tùy chọn)">
                 <input type="email" id="email" placeholder="Email" required>
                 <input type="password" id="password" placeholder="Mật khẩu" required>
                 <select id="roleSelect" style="display:none;">
                     <option value="user">User</option>
-                    <option value="admin">Admin (cần code)</option>
+                    <option value="admin">Admin (cần mã)</option>
                 </select>
-                <input type="text" id="adminCode" placeholder="Mã Admin (nếu có)" style="display:none;">
+                <input type="text" id="adminCode" placeholder="Mã Admin" style="display:none;">
                 <button type="submit" id="submitBtn">Đăng nhập</button>
             </form>
             <p class="toggle-text">
@@ -43,5 +41,6 @@
 
     <script src="firebase-config.js"></script>
     <script src="auth.js"></script>
+    <script src="ticker-nohu.js"></script>
 </body>
 </html>

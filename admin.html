@@ -21,7 +21,7 @@
         </nav>
     </header>
 
-    <div class="ticker-wrapper">
+    <div class="ticker-wrapper" id="tickerWrapper">
         <div class="ticker-content" id="tickerContent">
             <span>🔧 Quản lý người dùng dễ dàng.</span>
             <span>📊 Xem danh sách thành viên.</span>
@@ -30,16 +30,15 @@
 
     <main class="dashboard">
         <h1>Xin chào, <span id="adminName"></span>!</h1>
+        <section style="margin-bottom: 2rem;">
+            <button id="triggerNohu" style="background: linear-gradient(135deg, #f97316, #ef4444); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1.2rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(239,68,68,0.4);">
+                🐉 NỔ HŨ NGAY
+            </button>
+        </section>
         <section class="user-management">
             <h2>Danh sách người dùng</h2>
             <table id="userTable">
-                <thead>
-                    <tr>
-                        <th>Email</th>
-                        <th>Vai trò</th>
-                        <th>Hành động</th>
-                    </tr>
-                </thead>
+                <thead><tr><th>Email</th><th>Vai trò</th><th>Hành động</th></tr></thead>
                 <tbody></tbody>
             </table>
         </section>
@@ -47,17 +46,13 @@
 
     <script src="firebase-config.js"></script>
     <script src="auth.js"></script>
+    <script src="ticker-nohu.js"></script>
     <script>
-        // Kiểm tra đăng nhập và vai trò admin
         auth.onAuthStateChanged(async (user) => {
-            if (!user) {
-                window.location.href = 'index.html';
-                return;
-            }
+            if (!user) { window.location.href = 'index.html'; return; }
             const userDoc = await db.collection('users').doc(user.uid).get();
             if (!userDoc.exists || userDoc.data().role !== 'admin') {
-                window.location.href = 'user.html';
-                return;
+                window.location.href = 'user.html'; return;
             }
             document.getElementById('adminName').textContent = user.email;
             loadUsers();
@@ -70,27 +65,21 @@
             snapshot.forEach(doc => {
                 const data = doc.data();
                 const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${data.email}</td>
-                    <td>${data.role}</td>
-                    <td>
-                        <button onclick="deleteUser('${doc.id}')" ${data.role === 'admin' ? 'disabled' : ''}>
-                            Xóa
-                        </button>
-                    </td>
-                `;
+                row.innerHTML = `<td>${data.email}</td><td>${data.role}</td>
+                    <td><button onclick="deleteUser('${doc.id}')" ${data.role=='admin'?'disabled':''}>Xóa</button></td>`;
                 tbody.appendChild(row);
             });
         }
 
         async function deleteUser(uid) {
             if (!confirm('Xóa người dùng này?')) return;
-            // Xóa trong Firestore
             await db.collection('users').doc(uid).delete();
-            // Xóa tài khoản Authentication (chỉ admin mới có thể gọi hàm này qua Cloud Function thực tế, nhưng ở đây ta tạm ẩn)
-            alert('Đã xóa khỏi Firestore. Để xóa hoàn toàn tài khoản Authentication, cần sử dụng Admin SDK hoặc Cloud Function.');
             loadUsers();
         }
+
+        document.getElementById('triggerNohu').addEventListener('click', () => {
+            triggerNohu();
+        });
     </script>
 </body>
 </html>
